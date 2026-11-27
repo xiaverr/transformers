@@ -94,7 +94,7 @@ class Qwen3_5TextModelTest(CausalLMModelTest, unittest.TestCase):
 
     @require_torch_greater_or_equal("2.14")
     def test_compiled_sdpa_mask_and_packed_sequence_isolation(self):
-        # nio: Use an interpreter backend to inspect the actual SDPA arguments in the Dynamo graph.
+        # Use an interpreter backend to inspect the actual SDPA arguments in the Dynamo graph.
         calls = []
 
         class RecordSDPA(torch.fx.Interpreter):

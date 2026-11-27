@@ -8,7 +8,7 @@ Qwen3.5 文本模型在省略 `position_ids` 时，会自行生成连续位置�
 
 ## 已完成
 
-- 修复分支 `fix/qwen35-compiled-causal-mask` 已推送到 `xiaverr/transformers`，提交为 `a90b0a6a4fcf51a185acb1ebfda604ea537b8f3c`，功能修复和 `nio:` 注释已合并为一个提交。
+- 修复分支 `fix/qwen35-compiled-causal-mask` 已推送到 `xiaverr/transformers`，提交为 `6d475e7c8b28916cdd1bf95a922b40cc39598de1`，功能修复、测试和说明注释包含在同一个提交中。
 - 同时修改 modular 源文件和由其生成的 modeling 文件。
 - 在现有 Qwen3.5 测试文件中增加一项编译回归测试，覆盖普通输入、packed 序列隔离、前向输出和参数梯度。
 - CPU 与 RTX 3090 验证通过，环境和数值结果见 `VALIDATION_CPU_NVIDIA.md`。
@@ -19,7 +19,7 @@ Qwen3.5 文本模型在省略 `position_ids` 时，会自行生成连续位置�
 
 - 修复分支保持一个 commit，commit message 最后一行使用 `Affiliation: NIO` 标明工作单位。
 
-- 本次 PR 新增代码注释使用 `# nio:` 前缀；在 modular 源文件中修改后重新生成 modeling 文件。
+- 代码注释使用正常的功能说明；在 modular 源文件中修改后重新生成 modeling 文件。
 
 - 验证说明使用 CPU 和 NVIDIA 的结果。
 - 直接陈述问题、修复、实际观察到的后端变化和前向/反向数值差异。

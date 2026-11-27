@@ -575,7 +575,7 @@ class Qwen3_5TextModel(Qwen3NextModel):
             }
             # Create the masks
             causal_mask_mapping = {
-                # nio: Internally generated positions cannot encode packed sequence boundaries.
+                # Internally generated positions cannot encode packed sequence boundaries.
                 "full_attention": create_causal_mask(
                     **mask_kwargs, position_ids=text_position_ids if position_ids_provided else None
                 ),

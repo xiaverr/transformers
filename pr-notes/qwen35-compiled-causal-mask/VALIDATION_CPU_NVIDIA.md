@@ -4,7 +4,7 @@ The baseline's explicit mask evaluates to the correct causal lower triangle. Its
 
 ## Setup
 
-- Numerical experiments used Transformers `main` baseline `04925af08a729b479998d6ad57886a748d51d878` and a patched worktree based on that commit. The submitted fix is `a90b0a6a4fcf51a185acb1ebfda604ea537b8f3c`, rebased onto upstream `1c9278519d5e6fcc1d13044bed63e4ab3448be28`.
+- Numerical experiments used Transformers `main` baseline `04925af08a729b479998d6ad57886a748d51d878` and a patched worktree based on that commit. The submitted fix is `6d475e7c8b28916cdd1bf95a922b40cc39598de1`, rebased onto upstream `1c9278519d5e6fcc1d13044bed63e4ab3448be28`.
 - CPU: Intel Xeon E5-2680 v4; PyTorch `2.14.1+cpu`.
 - NVIDIA: GeForce RTX 3090, driver `555.42.02`, PyTorch `2.14.1+cu126`, Triton `3.8.0`.
 - Model: one full-attention Qwen3.5 text layer, 4 query heads / 2 KV heads, sequence length 256, no padding or cache, dropout 0; randomly initialized weights. FP32 and BF16 were tested separately.
