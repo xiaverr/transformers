@@ -4,17 +4,19 @@
 
 # What does this PR do?
 
+This PR removes an unnecessary explicit mask from ordinary Qwen3.5 text attention under `torch.compile`. The numerical experiment checks whether that mask changes the SDPA path and creates differences in forward outputs and parameter gradients relative to eager, and whether the fix restores the eager path and matching results in the FX-captured graph.
+
 When the caller omits `position_ids`, `Qwen3_5TextModel` generates consecutive positions for RoPE and also passes them to `create_causal_mask` for packed-sequence detection. During `torch.compile` graph capture, that detection cannot use tensor values to decide that the mask can be omitted, so an explicit mask remains in the graph. For ordinary unpadded input without a cache, it evaluates to the usual causal lower-triangular mask. Attention remains causal: the constraint is supplied by `attn_mask`, and `is_causal=False` means SDPA is not asked to add an implicit causal mask. The unnecessary explicit mask can nevertheless change kernel dispatch.
 
 Track whether the caller supplied the positions before generating any defaults. Internally generated consecutive positions cannot contain packed-sequence boundaries, so they do not need packed-sequence detection. Keep those positions for RoPE and recurrent attention, but pass text positions to `create_causal_mask` only when the caller supplied them. Ordinary inputs can then reach SDPA with `attn_mask=None, is_causal=True`. Caller-supplied packed positions still produce a block-causal mask for the full-attention layers.
 
-On an NVIDIA RTX 3090 with BF16, eager execution selects Flash SDPA, while the compiled baseline selects memory-efficient SDPA and produces different forward outputs and parameter gradients. With this patch, the compiled model selects Flash SDPA, matching eager dispatch.
+On an NVIDIA RTX 3090 with BF16, the unpatched FX-captured graph selects memory-efficient SDPA, while eager and the patched FX-captured graph select Flash SDPA. Against the same eager reference, the measured hidden-state and parameter-gradient relative L2 differences go from 0.2471% and 0.4154% before the fix to 0% for both after the fix in this experiment.
 
 Related: #44928. This PR is an initial fix for this class of SDPA dispatch issues, addressing the unnecessary causal mask produced from internally generated position IDs under `torch.compile`.
 
-## Reproducer
+## CPU reproducer: compiled SDPA arguments
 
-The following runs the full 24-layer text architecture using the published `Qwen/Qwen3.5-0.8B` configuration and randomly initialized weights. It downloads only the configuration. It uses a custom `torch.compile` backend to record the SDPA arguments in the captured graph; it does not test Inductor or hardware kernel dispatch. With PyTorch 2.14.1 on CPU, the assertion fails on `main` (`attn_mask=(1, 1, 6, 6), is_causal=False` for each of six full-attention layers) and passes with this patch (`attn_mask=None, is_causal=True` for all six).
+The following checks whether ordinary input reaches compiled SDPA with `attn_mask=None, is_causal=True`. It runs the full 24-layer text architecture using the published `Qwen/Qwen3.5-0.8B` configuration and randomly initialized weights, downloading only the configuration. A custom `torch.compile` backend records the SDPA arguments in the captured graph on CPU. With PyTorch 2.14.1, the assertion fails on `main` (`attn_mask=(1, 1, 6, 6), is_causal=False` for each of six full-attention layers) and passes with this patch (`attn_mask=None, is_causal=True` for all six).
 
 <details>
 <summary>Reproducer</summary>
@@ -52,17 +54,24 @@ assert len(calls) == 6 and all(mask is None and causal is True for mask, causal 
 ```
 </details>
 
-## NVIDIA numerical check
+## NVIDIA: SDPA dispatch and numerical comparison
 
-On an RTX 3090 (driver 555.42.02, PyTorch 2.14.1+cu126), a one-layer BF16 model with four query heads, two KV heads, and sequence length 256 was run with fixed random weights, tokens, and loss weights. The comparison uses eager output as reference and checks SHA-256 fingerprints of the weights and inputs. The following table uses the FX interpreter backend to run the captured graph without Inductor's additional transformations; the profiler recorded the forward **and backward** SDPA operators.
+This experiment checks whether the unnecessary mask introduces a different SDPA path and measurable output/gradient differences, and whether removing it restores the eager path and matching results in the captured graph. It makes two comparisons against the same unpatched eager reference:
 
-| Run | SDPA arguments | SDPA forward / backward | Hidden-state relative L2 | All-parameter-gradient relative L2 |
+- **Unpatched compiled graph vs unpatched eager:** measure the dispatch change and numerical differences when compilation retains the explicit mask.
+- **Patched compiled graph vs the same unpatched eager reference:** check whether the fix restores Flash SDPA and eliminates those differences in the captured graph.
+
+All runs use an RTX 3090 (driver 555.42.02, PyTorch 2.14.1+cu126) and the same one-layer BF16 model with four query heads, two KV heads, and sequence length 256. Random weights, input tokens, and loss weights are fixed across runs; SHA-256 fingerprints of all three are checked. The compiled runs use a custom FX interpreter backend to execute the Dynamo graph and record the actual SDPA arguments. The profiler records SDPA operators in both forward and backward.
+
+| Run | SDPA arguments | SDPA forward / backward | Hidden-state relative L2 vs eager | All-parameter-gradient relative L2 vs eager |
 | --- | --- | --- | ---: | ---: |
-| Baseline eager | `attn_mask=None`, `is_causal=True`, native GQA | Flash / Flash | reference | reference |
-| Baseline compiled | explicit causal mask, `is_causal=False`, expanded K/V | efficient / efficient | 0.2471% | 0.4154% |
-| Patched compiled | `attn_mask=None`, `is_causal=True`, native GQA | Flash / Flash | 0% | 0% |
+| Unpatched eager (reference) | `attn_mask=None`, `is_causal=True`, native GQA | Flash / Flash | reference | reference |
+| Unpatched compiled (FX backend) | explicit causal mask, `is_causal=False`, expanded K/V | efficient / efficient | 0.2471% | 0.4154% |
+| Patched compiled (FX backend) | `attn_mask=None`, `is_causal=True`, native GQA | Flash / Flash | 0% | 0% |
 
-The eager reference was repeated in a separate process and matched exactly in this experiment. Relative L2 is `||compiled - eager||₂ / ||eager||₂`; the output is the final hidden state. The following self-contained script reproduces the captured-graph comparison without downloading model weights:
+Both error columns use `||X_FX - X_eager||₂ / ||X_eager||₂`. For the hidden-state column, `X` is the final hidden state. For the gradient column, `X` is the concatenation of all parameter gradients from the same scalar loss. The eager reference was repeated in a separate process and matched exactly.
+
+The following self-contained script compares eager and FX-captured execution for the Transformers checkout being tested. Run it against the unpatched and patched checkouts with the fixed seeds shown below:
 
 <details>
 <summary>NVIDIA BF16 reproducer</summary>
@@ -137,11 +146,13 @@ print("parameter-gradient difference:", metrics(eager_grad, compiled_grad))
 ```
 </details>
 
-With the **default Inductor backend**, the profiler likewise recorded memory-efficient SDPA in both forward and backward before the fix, and Flash SDPA in both after the fix.
+## Default Inductor: SDPA dispatch check
+
+To verify that the backend change also occurs under the default optimizing compiler, the same NVIDIA model was profiled with `torch.compile(model, fullgraph=True)`. The profiler recorded memory-efficient SDPA in both forward and backward before the fix, and Flash SDPA in both after the fix.
 
 ## Tests
 
-- Added a `torch.compile` regression test using the model tester's small configuration. On both CPU and CUDA it checks SDPA arguments, verifies that packed inputs retain their block-causal mask and match a separately run segment, and compares eager and compiled outputs and parameter gradients. The test requires PyTorch >= 2.14 for mask skipping during compilation.
+- Added a `torch.compile` regression test with an FX interpreter backend using the model tester's small configuration. On both CPU and CUDA it checks SDPA arguments, verifies that packed inputs retain their block-causal mask and match a separately run segment, and compares eager and compiled outputs and parameter gradients. The test requires PyTorch >= 2.14 for mask skipping during compilation.
 - On CPU with PyTorch 2.14.1, ran:
 
   ```bash
