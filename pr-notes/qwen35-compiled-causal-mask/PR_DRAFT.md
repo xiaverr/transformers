@@ -2,6 +2,8 @@
 
 [Qwen3.5] Avoid unnecessary causal mask for compiled text attention
 
+Affiliation: NIO
+
 # What does this PR do?
 
 This PR removes an unnecessary explicit mask from ordinary Qwen3.5 text attention under `torch.compile`. The numerical experiment checks whether that mask changes the SDPA path and creates differences in forward outputs and parameter gradients relative to eager, and whether the fix restores the eager path and matching results in the FX-captured graph.
@@ -168,3 +170,8 @@ To verify that the backend change also occurs under the default optimizing compi
     tests/models/qwen3_5/test_modeling_qwen3_5.py::Qwen3_5TextModelTest::test_compiled_sdpa_mask_and_packed_sequence_isolation
   ```
 - `make fix-repo` passed all 17 fix-mode checks, including `make style`, with the repository-pinned Ruff version (`0.14.10`).
+
+## Who can review?
+
+Anyone in the community is free to review the PR once the tests have passed. Feel free to tag
+members/contributors who may be interested in your PR.
