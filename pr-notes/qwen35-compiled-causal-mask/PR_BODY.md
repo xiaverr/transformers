@@ -133,7 +133,7 @@ print("parameter-gradient difference:", metrics(eager_grad, compiled_grad))
 ```
 </details>
 
-With the **default Inductor backend**, the profiler also observed efficient/efficient attention before the fix and Flash/Flash after it. The BF16 hidden-state relative L2 versus eager was 0.4341% before and 0.4371% after; all-parameter-gradient relative L2 was 0.5996% and 0.6014%, respectively.
+With the **default Inductor backend**, the profiler likewise recorded memory-efficient SDPA in both forward and backward before the fix, and Flash SDPA in both after the fix.
 
 ## Tests
 
