@@ -1,0 +1,25 @@
+USDT:2026-11-27 11:05:34 26407:26407 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-27 11:05:34 26407:26407 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{
+  "torch": "2.14.1+cu126",
+  "transformers": "5.25.0.dev0",
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3090",
+  "dtype": "bfloat16",
+  "mode": "inductor",
+  "length": 256,
+  "weights_sha256": "b76632695b99d581661c3932a3da3d29e7ff54d1ec54068db116e0d902ba296e",
+  "input_sha256": "ad13d3279936c55650be6d5b02022597e168b601248d700eb650ef77809cf3c8",
+  "upstream_sha256": "8c6370a76d924f08a0c3feae0a499f0071ab42d1890d77f2614469029c55f9e9",
+  "sdpa_arguments": "use fx mode to inspect arguments",
+  "attention_profiler_ops": [
+    "aten::_efficient_attention_backward",
+    "aten::_efficient_attention_forward",
+    "aten::_scaled_dot_product_efficient_attention",
+    "aten::_scaled_dot_product_efficient_attention_backward",
+    "fmha_cutlassB_bf16_aligned_64x64_k32_seqaligned_sm80(PyTorchMemEffAttention::AttentionBackwardKernel<cutlass::arch::Sm80, cutlass::bfloat16_t, true, false, true, 64, 64, 32, true>::Params)",
+    "fmha_cutlassF_bf16_aligned_64x64_rf_sm80(PyTorchMemEffAttention::AttentionKernel<cutlass::bfloat16_t, cutlass::arch::Sm80, true, 64, 64, 64, true, true>::Params)",
+    "triton_poi_fused__scaled_dot_product_efficient_attention_backward__to_copy__unsafe_view_add_cat_clone_div_expand_mul_pow_sigmoid_sigmoid_backward_split_transpose_view_5"
+  ],
+  "saved": "/root/code/transformer-pr/evidence/gpu-bf16-baseline-inductor.pt"
+}

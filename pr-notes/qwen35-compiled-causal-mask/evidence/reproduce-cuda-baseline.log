@@ -1,0 +1,10 @@
+USDT:2026-11-27 11:10:20 32753:32753 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-27 11:10:20 32753:32753 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-11-27 11:10:21 32753:32753 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-27 11:10:21 32753:32753 SyncActivityProfilerHandler.cpp:46] profiler_stop
+PyTorch: 2.14.1+cu126 device: NVIDIA GeForce RTX 3090
+SDPA args (mask shape, is_causal, enable_gqa): ((1, 1, 256, 256), False, False)
+eager operators: ['aten::_scaled_dot_product_flash_attention', 'aten::_scaled_dot_product_flash_attention_backward']
+compiled operators: ['aten::_scaled_dot_product_efficient_attention', 'aten::_scaled_dot_product_efficient_attention_backward']
+hidden-state difference: {'max_abs': 0.03125, 'relative_l2': 0.002470836043357849}
+parameter-gradient difference: {'max_abs': 6.103515625e-05, 'relative_l2': 0.004154186695814133}

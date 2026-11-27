@@ -1,0 +1,140 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-bf16-baseline-fx.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 6.103515625e-05,
+    "relative_l2": 0.0022628861479461193,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 2.288818359375e-05,
+      "relative_l2": 0.004855018574744463,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 2.288818359375e-05,
+      "relative_l2": 0.004382617771625519,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 6.103515625e-05,
+      "relative_l2": 0.002350544324144721,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-bf16-patched-fx.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-bf16-baseline-inductor.pt",
+  "output": {
+    "max_abs": 0.03125,
+    "relative_l2": 0.004356157034635544,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 6.103515625e-05,
+    "relative_l2": 0.005966810043901205,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.52587890625e-05,
+      "relative_l2": 0.006966755259782076,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 2.288818359375e-05,
+      "relative_l2": 0.007901662960648537,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 3.0517578125e-05,
+      "relative_l2": 0.0071488963440060616,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 6.103515625e-05,
+      "relative_l2": 0.005414580926299095,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-bf16-patched-inductor.pt",
+  "output": {
+    "max_abs": 0.03125,
+    "relative_l2": 0.004356157034635544,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 6.103515625e-05,
+    "relative_l2": 0.005926724523305893,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.52587890625e-05,
+      "relative_l2": 0.006966755259782076,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 2.6702880859375e-05,
+      "relative_l2": 0.007765631657093763,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 3.0517578125e-05,
+      "relative_l2": 0.006799814756959677,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 6.103515625e-05,
+      "relative_l2": 0.00538523867726326,
+      "nonfinite_count": 0
+    }
+  }
+}

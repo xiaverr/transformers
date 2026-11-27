@@ -1,0 +1,70 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-baseline-inductor.pt",
+  "output": {
+    "max_abs": 0.03125,
+    "relative_l2": 0.0043411520309746265,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 9.1552734375e-05,
+    "relative_l2": 0.0059962086379528046,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.71661376953125e-05,
+      "relative_l2": 0.0076429215259850025,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 3.0517578125e-05,
+      "relative_l2": 0.00771860359236598,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 3.0517578125e-05,
+      "relative_l2": 0.007071039639413357,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 9.1552734375e-05,
+      "relative_l2": 0.005436211358755827,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-patched-inductor.pt",
+  "output": {
+    "max_abs": 0.03125,
+    "relative_l2": 0.004370533861219883,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 6.103515625e-05,
+    "relative_l2": 0.006013561971485615,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.52587890625e-05,
+      "relative_l2": 0.00744642922654748,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 2.288818359375e-05,
+      "relative_l2": 0.007717807311564684,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 3.0517578125e-05,
+      "relative_l2": 0.007135505322366953,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 6.103515625e-05,
+      "relative_l2": 0.005451935343444347,
+      "nonfinite_count": 0
+    }
+  }
+}

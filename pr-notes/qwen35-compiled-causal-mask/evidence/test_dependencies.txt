@@ -1,0 +1,8 @@
+src/transformers/models/qwen3_5/modeling_qwen3_5.py
+  tests/utils/test_modeling_utils.py
+  src/transformers/models/lara_mini/modular_lara_mini.py
+  tests/quantization/ggml/test_gguf_integration.py
+  src/transformers/models/qwen4_exp/modular_qwen4_exp.py
+  tests/models/qwen3_5/test_modeling_qwen3_5.py
+  src/transformers/models/glm5_next/modular_glm5_next.py
+  src/transformers/models/qwen3_5_moe/modular_qwen3_5_moe.py

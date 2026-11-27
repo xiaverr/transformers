@@ -1,0 +1,74 @@
+main is at 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+Current head is at f5ccf24924eadad41988b895cb625a44dbfe71c1
+Branching commit: 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+
+### DIFF ###
+
+
+### MODIFIED FILES ###
+- src/transformers/models/qwen3_5/modeling_qwen3_5.py
+- src/transformers/models/qwen3_5/modular_qwen3_5.py
+- tests/models/qwen3_5/test_modeling_qwen3_5.py
+
+### IMPACTED FILES ###
+- src/transformers/models/glm5_next/modular_glm5_next.py
+- src/transformers/models/jev/modeling_jev.py
+- src/transformers/models/lara_mini/modular_lara_mini.py
+- src/transformers/models/minicpm_ocr/modeling_minicpm_ocr.py
+- src/transformers/models/minicpm_ocr/modular_minicpm_ocr.py
+- src/transformers/models/minicpmv4_6/modeling_minicpmv4_6.py
+- src/transformers/models/minicpmv4_7/modeling_minicpmv4_7.py
+- src/transformers/models/minicpmv4_7/modular_minicpmv4_7.py
+- src/transformers/models/ovis2_5/modular_ovis2_5.py
+- src/transformers/models/qwen3_5/modeling_qwen3_5.py
+- src/transformers/models/qwen3_5/modular_qwen3_5.py
+- src/transformers/models/qwen3_5_moe/modular_qwen3_5_moe.py
+- src/transformers/models/qwen4_exp/modular_qwen4_exp.py
+- tests/cli/test_serve.py
+- tests/models/jev/test_modeling_jev.py
+- tests/models/minicpm_ocr/test_modeling_minicpm_ocr.py
+- tests/models/minicpmv4_6/test_modeling_minicpmv4_6.py
+- tests/models/minicpmv4_7/test_modeling_minicpmv4_7.py
+- tests/models/qwen3_5/test_modeling_qwen3_5.py
+- tests/quantization/ggml/test_gguf_integration.py
+- tests/utils/test_modeling_utils.py
+main is at 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+Current head is at f5ccf24924eadad41988b895cb625a44dbfe71c1
+Branching commit: 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+
+### TEST TO RUN ###
+- tests/cli/test_serve.py
+- tests/models/jev/test_modeling_jev.py
+- tests/models/minicpm_ocr/test_modeling_minicpm_ocr.py
+- tests/models/minicpmv4_6/test_modeling_minicpmv4_6.py
+- tests/models/minicpmv4_7/test_modeling_minicpmv4_7.py
+- tests/models/qwen3_5/test_modeling_qwen3_5.py
+- tests/quantization/ggml/test_gguf_integration.py
+- tests/utils/test_modeling_utils.py
+tests_torch test_preparation/tests_torch_test_list.txt 5
+tests_generate test_preparation/tests_generate_test_list.txt 5
+tests_tokenization test_preparation/tests_tokenization_test_list.txt 0
+tests_processors test_preparation/tests_processors_test_list.txt 0
+tests_exotic_models test_preparation/tests_exotic_models_test_list.txt 0
+tests_custom_tokenizers test_preparation/tests_custom_tokenizers_test_list.txt 0
+tests_repo_utils test_preparation/tests_repo_utils_test_list.txt 0
+pipelines_torch test_preparation/pipelines_torch_test_list.txt 5
+tests_non_model test_preparation/tests_non_model_test_list.txt 2
+tests_training_ci test_preparation/tests_training_ci_test_list.txt 5
+tests_tensor_parallel_ci test_preparation/tests_tensor_parallel_ci_test_list.txt 5
+tests_expert_parallel_ci test_preparation/tests_expert_parallel_ci_test_list.txt 5
+tests_fsdp_ci test_preparation/tests_fsdp_ci_test_list.txt 5
+tests_peft_integration test_preparation/tests_peft_integration_test_list.txt 0
+main is at 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+Current head is at f5ccf24924eadad41988b895cb625a44dbfe71c1
+Branching commit: 1c9278519d5e6fcc1d13044bed63e4ab3448be28
+
+### DIFF ###
+
+Ignoring diff in src/transformers/models/qwen3_5/modeling_qwen3_5.py as it doesn't contain any doc example.
+Ignoring diff in src/transformers/models/qwen3_5/modular_qwen3_5.py as it doesn't contain any doc example.
+Ignoring diff in tests/models/qwen3_5/test_modeling_qwen3_5.py as it doesn't contain any doc example.
+
+### DOCTEST TO RUN ###
+
+No test file found.

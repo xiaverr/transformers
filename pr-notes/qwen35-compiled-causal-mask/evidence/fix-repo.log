@@ -1,0 +1,87 @@
+Skipping 9 check-only checker(s) in fix mode: types, modeling_structure, imports, import_complexity, reviewers, repo, config_docstrings, config_attributes, update_metadata
+
+Ruff linting
+$ ruff check examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py --fix --exclude
+All checks passed!
+OK (0.08s)
+
+Ruff formatting
+$ ruff format examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py --exclude
+5226 files left unchanged
+OK (0.07s)
+
+Import ordering
+$ python utils/custom_init_isort.py
+OK (0.11s)
+
+Sort auto mappings
+$ python utils/sort_auto_mappings.py
+OK (0.06s)
+
+Noisy comments
+$ python utils/check_noisy_comments.py --fail-on-findings
+Restricting noisy comment scan to 2 Python file(s) changed in this patch.
+No noisy comments found.
+OK (0.60s)
+
+Generate auto mappings
+$ python utils/check_auto.py --fix_and_overwrite
+OK (6.13s)
+
+Copied code consistency
+$ python utils/check_copies.py --fix_and_overwrite
+OK (7.69s)
+
+Modular file conversions
+$ python utils/check_modular_conversion.py --fix_and_overwrite
+OK (41.29s)
+
+Model init files
+$ python utils/check_inits.py --fix_and_overwrite
+OK (1.33s)
+
+Documentation table of contents
+$ python utils/check_doc_toc.py --fix_and_overwrite
+OK (0.17s)
+
+Modeling rules documentation
+$ python utils/check_modeling_rules_doc.py --rules-toml utils/rules.toml --fix_and_overwrite
+OK (0.15s)
+
+Docstring formatting
+$ python utils/check_docstrings.py --fix_and_overwrite
+[transformers] `SuperPointImageProcessor` requires torchvision (not installed); falling back to `SuperPointImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SuperPointImageProcessorPil` directly to silence this warning.
+[transformers] `TextNetImageProcessor` requires torchvision (not installed); falling back to `TextNetImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `TextNetImageProcessorPil` directly to silence this warning.
+[transformers] `TvpImageProcessor` requires torchvision (not installed); falling back to `TvpImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `TvpImageProcessorPil` directly to silence this warning.
+[transformers] `ViTImageProcessor` requires torchvision (not installed); falling back to `ViTImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ViTImageProcessorPil` directly to silence this warning.
+[transformers] `VideoLlama3ImageProcessor` requires torchvision (not installed); falling back to `VideoLlama3ImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `VideoLlama3ImageProcessorPil` directly to silence this warning.
+[transformers] `VideoMAEImageProcessor` requires torchvision (not installed); falling back to `VideoMAEImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `VideoMAEImageProcessorPil` directly to silence this warning.
+[transformers] `ViltImageProcessor` requires torchvision (not installed); falling back to `ViltImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ViltImageProcessorPil` directly to silence this warning.
+[transformers] `VitMatteImageProcessor` requires torchvision (not installed); falling back to `VitMatteImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `VitMatteImageProcessorPil` directly to silence this warning.
+[transformers] `VitPoseImageProcessor` requires torchvision (not installed); falling back to `VitPoseImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `VitPoseImageProcessorPil` directly to silence this warning.
+[transformers] `ZoeDepthImageProcessor` requires torchvision (not installed); falling back to `ZoeDepthImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `ZoeDepthImageProcessorPil` directly to silence this warning.
+OK (14.40s)
+
+Dummy objects
+$ python utils/check_dummies.py --fix_and_overwrite
+OK (0.03s)
+
+Pipeline type hints
+$ python utils/check_pipeline_typing.py --fix_and_overwrite
+OK (4.43s)
+
+Doctest list
+$ python utils/check_doctest_list.py --fix_and_overwrite
+OK (0.03s)
+
+Model dates
+$ python utils/add_dates.py
+OK (0.93s)
+
+Dependency versions table
+$ python setup.py deps_table_update
+running deps_table_update
+OK (0.20s)
+
+
+All 17 checks passed in 1m17.69s.

@@ -1,0 +1,45 @@
+{
+  "torch": "2.14.1+cpu",
+  "transformers": "5.25.0.dev0",
+  "device": "cpu",
+  "device_name": "CPU",
+  "dtype": "bfloat16",
+  "mode": "fx",
+  "length": 256,
+  "weights_sha256": "b76632695b99d581661c3932a3da3d29e7ff54d1ec54068db116e0d902ba296e",
+  "input_sha256": "ad13d3279936c55650be6d5b02022597e168b601248d700eb650ef77809cf3c8",
+  "upstream_sha256": "8c6370a76d924f08a0c3feae0a499f0071ab42d1890d77f2614469029c55f9e9",
+  "sdpa_arguments": [
+    {
+      "query_shape": [
+        1,
+        4,
+        256,
+        32
+      ],
+      "key_shape": [
+        1,
+        2,
+        256,
+        32
+      ],
+      "value_shape": [
+        1,
+        2,
+        256,
+        32
+      ],
+      "enable_gqa": true,
+      "attn_mask": null,
+      "is_causal": true
+    }
+  ],
+  "attention_profiler_ops": [
+    "ScaledDotProductFlashAttentionForCpuBackward0",
+    "aten::_scaled_dot_product_flash_attention_for_cpu",
+    "aten::_scaled_dot_product_flash_attention_for_cpu_backward",
+    "aten::scaled_dot_product_attention",
+    "autograd::engine::evaluate_function: ScaledDotProductFlashAttentionForCpuBackward0"
+  ],
+  "saved": "/root/code/transformer-pr/evidence/cpu-bf16-patched-fx.pt"
+}

@@ -1,0 +1,26 @@
+Ruff linting
+$ ruff check examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py --fix --exclude
+All checks passed!
+OK (0.08s)
+
+Ruff formatting
+$ ruff format examples tests src utils scripts .circleci/create_circleci_config.py setup.py conftest.py --exclude
+5226 files left unchanged
+OK (0.07s)
+
+Import ordering
+$ python utils/custom_init_isort.py
+OK (0.11s)
+
+Sort auto mappings
+$ python utils/sort_auto_mappings.py
+OK (0.05s)
+
+Noisy comments
+$ python utils/check_noisy_comments.py --fail-on-findings
+Restricting noisy comment scan to 2 Python file(s) changed in this patch.
+No noisy comments found.
+OK (0.59s)
+
+
+All 5 checks passed in 0.89s.

@@ -1,0 +1,35 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-patched-inductor-repeat.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    }
+  }
+}

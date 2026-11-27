@@ -1,0 +1,105 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-baseline-eager-repeat.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-baseline-fx.pt",
+  "output": {
+    "max_abs": 0.03125,
+    "relative_l2": 0.002470840932801366,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 6.103515625e-05,
+    "relative_l2": 0.0041541424579918385,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.52587890625e-05,
+      "relative_l2": 0.00542457913979888,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 1.71661376953125e-05,
+      "relative_l2": 0.00591772235929966,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 1.52587890625e-05,
+      "relative_l2": 0.004120335448533297,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 6.103515625e-05,
+      "relative_l2": 0.0040720063261687756,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-bf16-patched-fx.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    }
+  }
+}

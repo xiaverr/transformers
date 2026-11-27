@@ -1,0 +1,5 @@
+tests/models/jev/test_modeling_jev.py
+tests/models/minicpm_ocr/test_modeling_minicpm_ocr.py
+tests/models/minicpmv4_6/test_modeling_minicpmv4_6.py
+tests/models/minicpmv4_7/test_modeling_minicpmv4_7.py
+tests/models/qwen3_5/test_modeling_qwen3_5.py

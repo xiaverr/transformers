@@ -1,0 +1,70 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-fp32-baseline-inductor.pt",
+  "output": {
+    "max_abs": 7.152557373046875e-07,
+    "relative_l2": 1.2645587332826835e-07,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 3.004970494657755e-09,
+    "relative_l2": 2.477357554653281e-07,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.1641532182693481e-09,
+      "relative_l2": 4.472955481560348e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 1.5133991837501526e-09,
+      "relative_l2": 4.050629911489523e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 1.4260876923799515e-09,
+      "relative_l2": 3.279506017861422e-07,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 3.004970494657755e-09,
+      "relative_l2": 2.0294764624395611e-07,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/gpu-fp32-patched-inductor.pt",
+  "output": {
+    "max_abs": 7.152557373046875e-07,
+    "relative_l2": 1.2648712299778708e-07,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 3.725290298461914e-09,
+    "relative_l2": 2.4538076104363427e-07,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.3969838619232178e-09,
+      "relative_l2": 4.420366508384177e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 1.5133991837501526e-09,
+      "relative_l2": 3.8903175436644233e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 1.6298145055770874e-09,
+      "relative_l2": 3.303601090465236e-07,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 3.725290298461914e-09,
+      "relative_l2": 2.0107445664052648e-07,
+      "nonfinite_count": 0
+    }
+  }
+}

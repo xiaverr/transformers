@@ -1,0 +1,140 @@
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-baseline-fx.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 1.3969838619232178e-09,
+    "relative_l2": 5.114274514994577e-08,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 6.984919309616089e-10,
+      "relative_l2": 1.3032941126311925e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 6.984919309616089e-10,
+      "relative_l2": 1.1855143355887776e-07,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 1.3969838619232178e-09,
+      "relative_l2": 4.793441732431347e-08,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-patched-fx.pt",
+  "output": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 0.0,
+    "relative_l2": 0.0,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-baseline-inductor.pt",
+  "output": {
+    "max_abs": 1.3113021850585938e-06,
+    "relative_l2": 1.7173697131056542e-07,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 4.6566128730773926e-09,
+    "relative_l2": 3.172405627083208e-07,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.5133991837501526e-09,
+      "relative_l2": 5.582313065133349e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 1.862645149230957e-09,
+      "relative_l2": 5.111976975058496e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 2.561137080192566e-09,
+      "relative_l2": 4.3738103272517037e-07,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 4.6566128730773926e-09,
+      "relative_l2": 2.5433081418668735e-07,
+      "nonfinite_count": 0
+    }
+  }
+}
+{
+  "comparison": "/root/code/transformer-pr/evidence/cpu-patched-inductor.pt",
+  "output": {
+    "max_abs": 1.3113021850585938e-06,
+    "relative_l2": 1.7173697131056542e-07,
+    "nonfinite_count": 0
+  },
+  "all_parameter_gradients": {
+    "max_abs": 3.725290298461914e-09,
+    "relative_l2": 3.1755703844282834e-07,
+    "nonfinite_count": 0
+  },
+  "selected_gradients": {
+    "layers.0.self_attn.q_proj.weight": {
+      "max_abs": 1.5133991837501526e-09,
+      "relative_l2": 5.582313065133349e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.k_proj.weight": {
+      "max_abs": 1.862645149230957e-09,
+      "relative_l2": 5.123420123709366e-07,
+      "nonfinite_count": 0
+    },
+    "layers.0.self_attn.v_proj.weight": {
+      "max_abs": 2.3283064365386963e-09,
+      "relative_l2": 4.387903800306958e-07,
+      "nonfinite_count": 0
+    },
+    "embed_tokens.weight": {
+      "max_abs": 3.725290298461914e-09,
+      "relative_l2": 2.5467070940976555e-07,
+      "nonfinite_count": 0
+    }
+  }
+}
