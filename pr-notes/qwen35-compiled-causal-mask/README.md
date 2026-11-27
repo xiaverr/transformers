@@ -21,7 +21,7 @@ git switch --track origin/docs/qwen35-compiled-causal-mask
 
 ## 分支与版本
 
-- 修复分支：`fix/qwen35-compiled-causal-mask`，当前提交 `beddd8cc6738099efadcb49c51fa7adba2d3f9d1`；功能修复提交为 `f5ccf24924eadad41988b895cb625a44dbfe71c1`。
+- 修复分支：`fix/qwen35-compiled-causal-mask`，提交 `10ab10f8329e292cd8b390a13595edfbba30e6e1`，已将功能修复和 `nio:` 注释合并为一个提交。
 - 文档分支：`docs/qwen35-compiled-causal-mask`，同步上述修复分支并保存迁移资料。
 - 功能修复的上游基线：`1c9278519d5e6fcc1d13044bed63e4ab3448be28`。
 - 原始数值实验的未修复基线：`04925af08a729b479998d6ad57886a748d51d878`。
