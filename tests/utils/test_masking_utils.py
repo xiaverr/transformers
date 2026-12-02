@@ -14,6 +14,8 @@
 
 import unittest
 
+from parameterized import parameterized
+
 from transformers.testing_utils import (
     is_torch_available,
     require_torch,
@@ -28,7 +30,17 @@ if is_torch_available():
     import torch
     from torch.nn.attention.flex_attention import create_block_mask
 
-    from transformers import DynamicCache, LlamaConfig, Qwen3NextConfig, StaticCache
+    from transformers import (
+        DynamicCache,
+        LlamaConfig,
+        LlamaModel,
+        Qwen3_5TextConfig,
+        Qwen3_5TextModel,
+        Qwen3Config,
+        Qwen3Model,
+        Qwen3NextConfig,
+        StaticCache,
+    )
     from transformers.cache_utils import DynamicSlidingWindowLayer
     from transformers.masking_utils import (
         create_bidirectional_mask,
@@ -71,6 +83,79 @@ EXPECTED_PACKED_MASK = torch.tensor([[[
 
 @require_torch
 class MaskTest(MemoryCleanupMixin, unittest.TestCase):
+    @parameterized.expand(["llama", "qwen3", "qwen3_5"])
+    @require_torch_greater_or_equal("2.14")
+    def test_compiled_default_positions_keep_packed_sequence_isolation(self, model_type):
+        config_class, model_class = {
+            "llama": (LlamaConfig, LlamaModel),
+            "qwen3": (Qwen3Config, Qwen3Model),
+            "qwen3_5": (Qwen3_5TextConfig, Qwen3_5TextModel),
+        }[model_type]
+        config = config_class(
+            vocab_size=64,
+            hidden_size=128,
+            intermediate_size=256,
+            num_hidden_layers=1,
+            num_attention_heads=4,
+            num_key_value_heads=2,
+            head_dim=32,
+            layer_types=["full_attention"],
+            use_cache=False,
+            attention_dropout=0.0,
+            rope_parameters={
+                "rope_type": "default",
+                "rope_theta": 10000.0,
+                **({"mrope_section": [2, 1, 1]} if model_type == "qwen3_5" else {}),
+            },
+        )
+        model = model_class._from_config(config, attn_implementation="sdpa").to(torch_device).eval()
+        calls = []
+
+        class RecordSDPA(torch.fx.Interpreter):
+            def call_function(self, target, args, kwargs):
+                if target is torch.nn.functional.scaled_dot_product_attention:
+                    mask = kwargs.get("attn_mask", args[3] if len(args) > 3 else None)
+                    is_causal = kwargs.get("is_causal", args[5] if len(args) > 5 else False)
+                    calls.append((None if mask is None else mask.detach().clone(), is_causal))
+                return super().call_function(target, args, kwargs)
+
+        def backend(graph_module, example_inputs):
+            return lambda *args: RecordSDPA(graph_module).run(*args)
+
+        compiled = torch.compile(model, backend=backend, fullgraph=True)
+        input_ids = torch.tensor([[1, 2, 3, 4, 5, 6]], device=torch_device)
+        positions = torch.tensor([[0, 1, 2, 0, 1, 2]], device=torch_device)
+        with torch.no_grad():
+            compiled(input_ids, use_cache=False)
+            packed_output = compiled(input_ids, None, positions, use_cache=False).last_hidden_state
+            standalone_output = model(input_ids[:, 3:], use_cache=False).last_hidden_state
+
+        self.assertEqual(len(calls), 2)
+        self.assertIsNone(calls[0][0])
+        self.assertIs(calls[0][1], True)
+        packed_mask, is_causal = calls[1]
+        self.assertIs(is_causal, False)
+        expected_mask = torch.tril(torch.ones((6, 6), dtype=torch.bool, device=torch_device))
+        expected_mask[3:, :3] = False
+        torch.testing.assert_close(packed_mask[0, 0], expected_mask)
+        torch.testing.assert_close(packed_output[:, 3:], standalone_output, atol=1e-5, rtol=1e-5)
+
+        with torch.enable_grad():
+            model.zero_grad(set_to_none=True)
+            eager_output = model(input_ids, use_cache=False).last_hidden_state
+            loss_weights = torch.linspace(-1, 1, eager_output.numel(), device=torch_device).view_as(eager_output)
+            (eager_output * loss_weights).sum().backward()
+            eager_grads = {
+                name: param.grad.detach().clone() for name, param in model.named_parameters() if param.grad is not None
+            }
+            model.zero_grad(set_to_none=True)
+            compiled_output = compiled(input_ids, use_cache=False).last_hidden_state
+            (compiled_output * loss_weights).sum().backward()
+            torch.testing.assert_close(compiled_output, eager_output.detach(), atol=1e-5, rtol=1e-4)
+            for name, param in model.named_parameters():
+                if name in eager_grads:
+                    torch.testing.assert_close(param.grad, eager_grads[name], atol=1e-5, rtol=1e-4)
+
     def test_packed_sequence_mask_sdpa(self):
         config = LlamaConfig()
         config._attn_implementation = "sdpa"

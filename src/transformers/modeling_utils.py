@@ -134,6 +134,7 @@ from .utils.import_utils import (
     is_tracing,
 )
 from .utils.loading_report import LoadStateDictInfo, log_state_dict_report
+from .utils.masking_context import _track_position_ids_for_masking
 from .utils.output_capturing import _CAN_RECORD_REGISTRY, OutputRecorder
 from .utils.quantization_config import QuantizationMethod
 
@@ -1238,6 +1239,9 @@ class PreTrainedModel(
             cls.config_class = full_attribute
         elif full_annotation is not None:
             cls.config_class = full_annotation
+
+        if "forward" in cls.__dict__:
+            cls.forward = _track_position_ids_for_masking(cls.forward)
 
     def __init__(self, config: PreTrainedConfig, *inputs, **kwargs):
         super().__init__()

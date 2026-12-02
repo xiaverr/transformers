@@ -29,6 +29,7 @@ from .utils.import_utils import (
     is_torchdynamo_exporting,
     is_tracing,
 )
+from .utils.masking_context import _can_skip_packed_sequence_detection
 
 
 if is_torch_flex_attn_available():
@@ -862,7 +863,12 @@ def _preprocess_mask_arguments(
     # We check the position_ids for potential packed sequence format (only if the 2D attention mask is explicitly None,
     # and we don't have cache, i.e. generally a training setup)
     packed_sequence_mask = None
-    if position_ids is not None and attention_mask is None and cache is None:
+    if (
+        position_ids is not None
+        and attention_mask is None
+        and cache is None
+        and not _can_skip_packed_sequence_detection(config, inputs_embeds)
+    ):
         batch_size = inputs_embeds.shape[0]
         # The position ids are sometimes just unsqueezed, without being expanded
         if batch_size != position_ids.shape[0]:
